@@ -1,7 +1,26 @@
 Welcome to the ThriftZkRPC wiki!
 
 ## Server Example
-
+### server configure file
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<server>
+    <zookeeper>
+        <address>192.168.1.66:2181,192.168.1.67:2181,192.168.1.68:2181</address>
+        <timeout>3000</timeout>
+    </zookeeper>
+    <service>
+        <path>/rpc/test1</path>
+        <version>1.0.0</version>
+        <weight>20</weight>
+        <port>8080</port>
+        <port>8081</port>
+        <port>8082</port>
+        <port>8083</port>
+    </service>
+</server>
+```
+### python source
 ``` python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
@@ -36,8 +55,40 @@ if __name__ == '__main__':
     server()
 
 ```
-
 ## Client example
+### client configure file
+``` xml
+<?xml version="1.0" encoding="utf-8"?>
+<client>
+    <zookeeper>
+        <address>192.168.1.66:2181,192.168.1.67:2181,192.168.1.68:2181</address>
+        <timeout>3000</timeout>
+    </zookeeper>
+    <service>
+        <service_name>EchoService1</service_name>
+        <name>/rpc/test1</name>
+        <version>1.0.0</version>
+        <client_module>EchoService.EchoService</client_module>
+        <client_class>EchoService.Client</client_class>
+    </service>
+    <service>
+        <service_name>EchoService2</service_name>
+        <name>/rpc/test2</name>
+        <version>1.2.0</version>
+        <client_module>EchoService.EchoService</client_module>
+        <client_class>EchoService.Client</client_class>
+    </service>
+    <service>
+        <service_name>EchoService3</service_name>
+        <name>/rpc/test3</name>
+        <version>4.0.0</version>
+        <client_module>EchoService.EchoService</client_module>
+        <client_class>EchoService.Client</client_class>
+    </service>
+</client>
+```
+
+### python source
 ``` python
 __author__ = 'jintao'
 
