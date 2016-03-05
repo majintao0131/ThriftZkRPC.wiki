@@ -107,16 +107,12 @@ logging.basicConfig()
 @gen.coroutine
 def communicate(param):
     global rpc_client
-    conn = rpc_client.get_client('EchoService1').echo(param)
 
-    if not conn:
-        print 'no valid connection to be used.'
-        return
-    start = clock()
-    result = yield conn.connection().echo(param)
-    finish = clock()
-    print 'use ' + str(finish - start) + ' us, result : ' + result
-    rpc_client.put_client('EchoService1', conn)
+    result = yield rpc_client.service('EchoService1').echo(param)
+    if not result:
+        print 'get None.'
+
+    print result
 
 def client():
     global rpc_client
