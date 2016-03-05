@@ -1,6 +1,10 @@
 
 This is a framework for RPC which uses zookeeper to make service discovery and thrift for communication protocol.
 
+RPCServer use Tornado in thrift which can bind different ports for every service process.
+
+RPCClient has a connection pool for different service and some connection for each service.
+
 ## Server Example
 ### server configure file
 ```xml
