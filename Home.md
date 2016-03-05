@@ -133,7 +133,5 @@ def client():
     io_loop.start()
 
 if __name__ == '__main__':
-    print 'in'
     client()
-    print 'out'
 ```
