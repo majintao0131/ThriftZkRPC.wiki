@@ -1,4 +1,5 @@
-Welcome to the ThriftZkRPC wiki!
+
+This is a framework for RPC which uses zookeeper to make service discovery and thrift for communication protocol.
 
 ## Server Example
 ### server configure file
